@@ -58,6 +58,9 @@ with(sc) {
     // shape twice across those (float rgb → packed argb → SubmitNodeCollector), so the compat mixins
     // only compile on the variants where the two mods actually overlap.
     constants["immersivearmors"] = hasProperty("immersivearmors.version")
+    // The gender compat is compiled into a node's jar only when that node pins `gender.version` in
+    // stonecutter.properties.toml: the pin is the switch, for Fabric and NeoForge alike. FGM ships
+    // NeoForge builds again from 5.0.0 on (26.1, 26.2, 26.3), so those NeoForge nodes pin it too.
     // `gender` activates the modern GenderArmorLayer-based mixin.
     // `gender_legacy` activates GenderLegacyLayerMixin for the older FGM builds
     // (e.g. female-gender NeoForge 1.21/1.21.1/1.21.2/1.21.3, hash kKffHCGl) whose
@@ -72,8 +75,8 @@ with(sc) {
     // tracks the *layer* API generation (GenderArmorLayer vs the legacy inline GenderLayer), which is
     // unrelated to the physics API. `PlayerConfig#getArmorPhysicsOverride()Z` is present and is the
     // single chokepoint for every damping consumer on BOTH generations - including FGM 3.2.2
-    // (kKffHCGl), the only build FGM ships for NeoForge - so gating physics on `gender` silently left
-    // every NeoForge user with fully damped breasts behind hidden armor. The `>= 1.21` guard in the
+    // (kKffHCGl), the build the NeoForge 1.21.x nodes pin - so gating physics on `gender` silently left
+    // those NeoForge users with fully damped breasts behind hidden armor. The `>= 1.21` guard in the
     // mixin still excludes fabric-1.20.1 (FGM 3.0.1 / nYZ0oktX), which predates
     // com.wildfire.main.entitydata.PlayerConfig entirely.
     constants["gender_physics"] = hasProperty("gender.version")
