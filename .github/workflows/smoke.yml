@@ -44,6 +44,12 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Gradle Environment
         uses: zannagh/versionizer/setup-gradle-env@v1
+      - name: Install Xvfb and Mesa
+        run: |
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 mesa-utils
+          fi
 
       # Full FCGT scenario batch on the active version, bare (compat=none) AND full-stack (compat=all).
       # One launch per compat set; each runs entity-render + individual-config + keybind + combat +
@@ -109,6 +115,12 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Gradle Environment
         uses: zannagh/versionizer/setup-gradle-env@v1
+      - name: Install Xvfb and Mesa
+        run: |
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 mesa-utils
+          fi
       - name: Full smoke matrix (parallel)
         run: |
           xvfb-run -a -s "-screen 0 1280x1024x24" \
@@ -138,6 +150,12 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Gradle Environment
         uses: zannagh/versionizer/setup-gradle-env@v1
+      - name: Install Xvfb and Mesa
+        run: |
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 mesa-utils
+          fi
       # Single instrumented launch (all scenarios, compat=all) writes build/jacoco/e2e-client.exec. The
       # offline JaCoCo runtime dumps on JVM shutdown regardless of exit code, so even if one scenario reds
       # the exec still holds everything up to it - hence the report/upload steps run with if: always().
