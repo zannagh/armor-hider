@@ -38,7 +38,9 @@ jobs:
     name: PR smoke gate (fabric-26.2)
     if: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch","merge_group"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON(vars.RUNS_ON || '{}').smoke }}
     runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch","merge_group"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON(vars.RUNS_ON || '{}').smoke || 'ubuntu-latest' }}
-    timeout-minutes: 12
+    # A self-hosted runner starts from a clean VM with no Loom/NeoForge caches, so the cold
+    # setup of every variant counts against this budget.
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v7
