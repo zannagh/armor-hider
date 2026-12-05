@@ -7,11 +7,11 @@
 //? if fcgt && >= 26.2-1.pre {
 package de.zannagh.armorhider.smoke;
 
-// FGM 5.0.0-Beta.5 (the 26.1.2+ pins, new package layout) repackaged its runtime config API (see GenderBreastArmorSmokeTest).
+// FGM 5.0.0 (the 26.1.2+ pins, new package layout) repackaged its runtime config API (see GenderBreastArmorSmokeTest).
 //? if >= 26.1.2 {
 import com.wildfire.api.Gender;
-import com.wildfire.common.WildfireGender;
-import com.wildfire.common.entitydata.PlayerConfigHolder;
+import com.wildfire.api.client.WildfireClientAPI;
+import com.wildfire.common.entities.players.PlayerConfigHolder;
 //? } else {
 /*import com.wildfire.main.WildfireGender;
 import com.wildfire.main.config.enums.Gender;
@@ -76,7 +76,7 @@ public final class ArmoredElytraGenderSmokeTest implements FabricClientGameTest 
                     throw new IllegalStateException("[smoke/fcgt] Client player did not spawn");
                 }
                 //? if >= 26.1.2 {
-                PlayerConfigHolder genderConfig = WildfireGender.getOrAddPlayerById(player.getUUID());
+                PlayerConfigHolder genderConfig = WildfireClientAPI.players().getOrCreate(player);
                 // Beta.5's update() validates and silently keeps the old value when rejected - read it back.
                 boolean updated = genderConfig.gender().update(Gender.FEMALE);
                 if (genderConfig.gender().get() != Gender.FEMALE) {

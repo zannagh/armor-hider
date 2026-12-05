@@ -4,14 +4,14 @@
 //? if fcgt && >= 26.2-1.pre {
 package de.zannagh.armorhider.smoke;
 
-// FGM 5.0.0-Beta.5 (the 26.1.2+ pins, new package layout) repackaged its runtime config API: WildfireGender.getOrAddPlayerById
+// FGM 5.0.0 (the 26.1.2+ pins, new package layout) repackaged its runtime config API: WildfireClientAPI.players()
 // now hands out a PlayerConfigHolder whose settings are ConfigValue<T> accessors (update(T)) instead of
 // PlayerConfig#updateXxx setters, and Gender moved to the public com.wildfire.api package.
 //? if >= 26.1.2 {
 import com.wildfire.api.Gender;
-import com.wildfire.common.WildfireGender;
+import com.wildfire.api.client.WildfireClientAPI;
 import com.wildfire.common.config.value.ConfigValue;
-import com.wildfire.common.entitydata.PlayerConfigHolder;
+import com.wildfire.common.entities.players.PlayerConfigHolder;
 //? } else {
 /*import com.wildfire.main.WildfireGender;
 import com.wildfire.main.config.enums.Gender;
@@ -77,7 +77,7 @@ import java.util.function.LongSupplier;
  * </ol>
  * <p>
  * Gender is forced on the local player through FGM's own runtime config API
- * ({@link WildfireGender#getOrAddPlayerById}) rather than an on-disk config, so the test is
+ * ({@code WildfireClientAPI.players().getOrCreate}) rather than an on-disk config, so the test is
  * self-contained and doesn't depend on a pre-seeded {@code run/config/FemaleGenderMod} file.
  */
 public final class GenderBreastArmorSmokeTest implements FabricClientGameTest {
@@ -135,7 +135,7 @@ public final class GenderBreastArmorSmokeTest implements FabricClientGameTest {
                 // Make the local player female with visible, physics-enabled breasts, shown even in
                 // armor (we equip a chestplate). This drives FGM's GenderArmorLayer for our hooks.
                 //? if >= 26.1.2 {
-                PlayerConfigHolder genderConfig = WildfireGender.getOrAddPlayerById(player.getUUID());
+                PlayerConfigHolder genderConfig = WildfireClientAPI.players().getOrCreate(player);
                 setAndVerify(genderConfig.gender(), Gender.FEMALE, "gender");
                 setAndVerify(genderConfig.breasts().bustSize(), BUST_SIZE, "bustSize");
                 setAndVerify(genderConfig.breasts().physics().enabled(), true, "breastPhysics");
@@ -579,7 +579,7 @@ public final class GenderBreastArmorSmokeTest implements FabricClientGameTest {
                     return 0.0;
                 }
                 //? if >= 26.1.2 {
-                PlayerConfigHolder cfg = WildfireGender.getPlayerById(player.getUUID());
+                PlayerConfigHolder cfg = WildfireClientAPI.players().get(player);
                 if (cfg == null) {
                     return 0.0;
                 }
