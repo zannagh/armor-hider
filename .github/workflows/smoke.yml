@@ -77,8 +77,10 @@ jobs:
             ./gradlew :smoke:smokeTest --tests 'de.zannagh.armorhider.smoke.SmokeMatrixTest' \
               -Dsmoke.phase=boot \
               -Dsmoke.only=fabric-1.21.11,neoforge-1.21.11 \
-              -Dsmoke.compat=none -Dsmoke.parallel=4 \
+              -Dsmoke.compat=none -Dsmoke.parallel=1 \
               --build-cache --no-daemon --console=plain
+        # Sequential: on a cold runner two Gradle forks set up Loom and NeoForge in the same
+        # Gradle home at once, and Loom's Minecraft split then fails ("Failed to split minecraft").
 
   # Required status check. Passes when smoke succeeded OR was skipped; fails when smoke ran and did not
   # succeed. Set THIS job as the required check in branch protection, not `smoke`.
