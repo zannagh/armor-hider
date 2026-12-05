@@ -53,9 +53,13 @@ jobs:
           # Excludes noisy-but-signal-free quality queries (e.g. java/unused-parameter,
           # which every mixin injection handler trips). See the config for rationale.
           config-file: ./.github/codeql/codeql-config.yml
+          # Self-hosted runners grow their memory on demand, so CodeQL would size its heap from the
+          # small amount free at start. An explicit budget makes the VM grow to it.
+          ram: ${{ runner.environment == 'self-hosted' && '8192' || '' }}
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
         with:
           category: "/language:${{matrix.language}}"
           upload: true
+          ram: ${{ runner.environment == 'self-hosted' && '8192' || '' }}
