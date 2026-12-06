@@ -1,7 +1,7 @@
 // Gated on `gender_physics`, NOT `gender`: `gender` tracks the *layer* API generation (modern
 // GenderArmorLayer vs the legacy inline GenderLayer), which has nothing to do with the physics API.
 // getArmorPhysicsOverride()Z exists on com.wildfire.main.entitydata.PlayerConfig on both generations -
-// including FGM 3.2.2 (kKffHCGl), the only build FGM ships for NeoForge - so gating this on `gender`
+// including FGM 3.2.2 (kKffHCGl), the build the NeoForge 1.21.x nodes pin - so gating this on `gender`
 // left every NeoForge user with fully damped breasts behind hidden armor.
 // Still gated to >= 1.21: fabric-1.20.1 pins an FGM build (nYZ0oktX) that predates
 // com.wildfire.main.entitydata.PlayerConfig, so this would not compile there.

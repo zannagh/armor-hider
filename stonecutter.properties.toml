@@ -2,7 +2,7 @@
 maven_group = "de.zannagh.armorhider"
 archives_base_name = "armor-hider"
 # 0.19.5+: Fabric Language Kotlin 1.14.1 (transitive dep of ElytraTrims, auto-resolved for the smoke
-# matrix) declares fabricloader >=0.19.5, and Female Gender Mod 5.0.0-Beta.5 does too. The dev/test
+# matrix) declares fabricloader >=0.19.5, and Female Gender Mod 5.0.0 does too. The dev/test
 # loader pin does not change the published mod's loader floor (see fabricloader_min in multiloader-loom).
 loader_version = "0.19.5"
 # eunomia-core compile-time API version. Version-agnostic (no MC suffix), so one value covers every
@@ -264,7 +264,7 @@ emf.version = "x608KQlq" # EMF 3.3.6-fabric-26.1 (issue #360; 3.2 dropped; 3.3.0
 etf.version = "LnTUlq1r" # ETF 7.2.2-fabric-26.1 (required by EMF 3.3)
 waveycapes.version = "K4cdp1K2"
 modmenu.version = "p7gjPPpV"
-gender.version = "aQwYQ589" # 5.0.0-Beta.5+mc26.1-fabric (new com.wildfire.{api,client,common} package layout)
+gender.version = "mQ0Hw48a" # 5.0.0+mc26.1-fabric (release; com.wildfire.{api,client,common} package layout, entity configs in common.entities)
 firstperson.version = "PBg45FeB" # 2.7.2 (mc26.1 jar, covers 26.1/26.1.1/26.1.2)
 fabricapi.version = "WC1KT7Yg"
 fabricapi.semver = "0.153.0+26.1.2"
@@ -285,7 +285,7 @@ etf.version = "VpQi7jId" # ETF 7.2.2-fabric-26.2 (required by EMF 3.3)
 fa.version = "RGIzA5em" # Fresh Animations 1.10.5 (resource pack, issue #217 repro)
 faplayer.version = "Wj7NeGjP" # FA Player Extension 1.1 (issue #217 repro)
 glowingarmor.version = "g9suat2M" # Glowing 3D Armor 1.1.5 (resource pack; custom 3D CEM armor via EMF, issue #360 repro)
-gender.version = "a98J621N" # 5.0.0-Beta.5+mc26.2-fabric (new com.wildfire.{api,client,common} package layout)
+gender.version = "cmSsDqFq" # 5.0.0+mc26.2-fabric (release; com.wildfire.{api,client,common} package layout, entity configs in common.entities)
 firstperson.version = "6sgz2HEq" # 2.7.2-26.2 (fabric-only; renders the local body in first person)
 waveycapes.version = "cp2elfPy"
 modmenu.version = "dTGuPZ91"
@@ -318,7 +318,7 @@ etf.version = "iJQBr7S3" # ETF 7.2.2-fabric-26.3 (required by EMF 3.3)
 fa.version = "RGIzA5em" # Fresh Animations 1.10.5 (resource pack, MC-version-agnostic zip; issue #217 repro)
 faplayer.version = "Wj7NeGjP" # FA Player Extension 1.1 (issue #217 repro)
 glowingarmor.version = "g9suat2M" # Glowing 3D Armor 1.1.5 (resource pack; custom 3D CEM armor via EMF, issue #360 repro)
-gender.version = "OQqLMTt6" # 5.0.0-Beta.5+mc26.3-fabric
+gender.version = "9HvDgPhr" # 5.0.0+mc26.3-fabric (release)
 waveycapes.version = "cp2elfPy" # 26.2 jar (no 26.3 build)
 modmenu.version = "lcxkZSq6" # 21.0.0-beta.1 (tagged 26.3-rc-1; no release-tagged build yet)
 fabricapi.version = "oCYG2H4L"
@@ -343,7 +343,7 @@ etf.version = "iJQBr7S3" # ETF 7.2.2-fabric-26.3 (no 26.4 build)
 fa.version = "RGIzA5em" # Fresh Animations 1.10.5 (resource pack, MC-version-agnostic zip; issue #217 repro)
 faplayer.version = "Wj7NeGjP" # FA Player Extension 1.1 (issue #217 repro)
 glowingarmor.version = "g9suat2M" # Glowing 3D Armor 1.1.5 (resource pack; custom 3D CEM armor via EMF, issue #360 repro)
-gender.version = "OQqLMTt6" # 5.0.0-Beta.5+mc26.3-fabric (no 26.4 build)
+gender.version = "9HvDgPhr" # 5.0.0+mc26.3-fabric (release; no 26.4 build)
 waveycapes.version = "cp2elfPy" # 26.2 jar (no 26.3/26.4 build)
 modmenu.version = "lcxkZSq6" # 21.0.0-beta.1 (26.3 pin; 22.0.0-alpha.7 targets only 26.4-snapshot-9)
 fabricapi.version = "4UONjsQe" # 0.166.4+26.4 (26.4-snapshot-10)
@@ -469,6 +469,7 @@ iris.version = "MwcLS51S"
 emf.version = "Psz2rruD" # EMF 3.3 (issue #360; 3.2 dropped)
 etf.version = "Wvr9Q7lC" # ETF 7.2 (required by EMF 3.3)
 immersivearmors.version = "1zKCa66X" # 1.8.1+26.1.2 neoforge
+gender.version = "XKsS44UH" # 5.0.0+mc26.1-neoforge (release; FGM ships NeoForge builds again from 5.0.0-Beta.5 on)
 
 ["neoforge-26.2"]
 "neoforge.version" = "26.2.0.56-beta"
@@ -480,6 +481,7 @@ iris.version = "3uIIps8q"
 emf.version = "1nuGyOBC" # EMF 3.3 (issue #360; 3.2 dropped)
 etf.version = "ygxHZPPn" # ETF 7.2 (required by EMF 3.3)
 immersivearmors.version = "hga2z8pc" # 1.8.1+26.2 neoforge
+gender.version = "CesPR5Zk" # 5.0.0+mc26.2-neoforge (release)
 
 ["neoforge-26.3"]
 "neoforge.version" = "26.3.0.1-beta"
@@ -492,4 +494,5 @@ emf.version = "eO4YXm8k" # EMF 3.3.6-neoforge-26.3 (issue #360; 3.2 dropped)
 etf.version = "wBQtstvY" # ETF 7.2.2-neoforge-26.3 (required by EMF 3.3)
 immersivearmors.version = "hga2z8pc" # 1.8.1+26.2 neoforge (no 26.3 build)
 eunomia.cf.file = "8938352" # [Neoforge] 26.3 - 0.3.12
+gender.version = "AZAAaGam" # 5.0.0+mc26.3-neoforge (release)
 

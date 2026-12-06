@@ -67,8 +67,12 @@ class SmokeMatrixTest {
      * client to marker+grace; a crash in the window still fails (GradleFork crash-signature guard).
      */
     private static final long BOOT_GRACE_AFTER_MARKER_MS = 20_000;
-    /** Hard ceiling - if we never see the marker, kill the JVM and call it a failure. */
-    private static final long BOOT_HARD_CEILING_MS = 90_000;
+    /**
+     * Hard ceiling - if we never see the marker, kill the JVM and call it a failure. It covers the
+     * Gradle configuration and, on a cold CI runner (a fresh VM per job), NeoForge's
+     * createMinecraftArtifacts before the client starts at all, which alone can pass 90 s.
+     */
+    private static final long BOOT_HARD_CEILING_MS = 240_000;
 
     private static final List<String> FABRIC_VARIANTS = List.of(
             "fabric-1.20.1", "fabric-1.21.1", "fabric-1.21.4", "fabric-1.21.8",
