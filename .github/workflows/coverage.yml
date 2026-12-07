@@ -22,8 +22,33 @@ env:
   ARMOR_HIDER_BUILD_SCAN_PUBLISH: "true"
 
 jobs:
+  # When the PR's Build & Test already ran these unit tests on this very tree, skip them and upload that
+  # run's merged XML for this commit instead. The baseline still gets its main-commit upload; a miss (main
+  # moved, no PR run, expired or missing artifact) falls back to running the tests.
+  restore:
+    name: Look up PR test run
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write        # delete the used marker
+      pull-requests: read   # check the PR's base branch
+    outputs:
+      reuse: ${{ steps.restore.outputs.tests-passed == 'true' && steps.restore.outputs.run-id != '' }}
+      run-id: ${{ steps.restore.outputs.run-id }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - id: restore
+        uses: zannagh/versionizer/build-reuse/restore@v3
+        with:
+          workflow: .github/workflows/build.yml
+
   coverage:
     name: Coverage baseline
+    needs: restore
     runs-on: ${{ (contains(fromJSON('["push","schedule","workflow_dispatch","merge_group"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON(vars.RUNS_ON || '{}').coverage || 'ubuntu-latest' }}
     steps:
       - name: Checkout
@@ -32,8 +57,21 @@ jobs:
       - name: Setup Gradle Environment
         uses: zannagh/versionizer/setup-gradle-env@v1
 
+      - name: Download coverage XML of the PR run
+        id: reused
+        if: needs.restore.outputs.reuse == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-xml
+          path: build/reports/jacoco/aggregate
+          run-id: ${{ needs.restore.outputs.run-id }}
+          github-token: ${{ github.token }}
+
       # Runs :paper:test + the active :common:<variant>:test and merges them (mixins excluded).
+      # Skipped only when the XML above was downloaded.
       - name: Unit tests + coverage
+        if: needs.restore.outputs.reuse != 'true' || steps.reused.outcome != 'success'
         run: ./gradlew aggregatedCoverage
 
       - name: Upload coverage to Codecov
@@ -46,7 +84,7 @@ jobs:
 
       # Test Analytics baseline from main: feeds run-time history + flake detection on the default branch.
       - name: Upload test results to Codecov
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && (needs.restore.outputs.reuse != 'true' || steps.reused.outcome != 'success') }}
         uses: codecov/test-results-action@v1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
