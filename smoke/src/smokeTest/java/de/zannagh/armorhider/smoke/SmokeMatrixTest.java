@@ -82,7 +82,7 @@ class SmokeMatrixTest {
     private static final List<String> NEOFORGE_VARIANTS = List.of(
             "neoforge-1.21.1", "neoforge-1.21.4", "neoforge-1.21.8",
             "neoforge-1.21.10", "neoforge-1.21.11", "neoforge-26.1.2", "neoforge-26.2",
-            "neoforge-26.3"
+            "neoforge-26.3", "neoforge-26.4"
     );
     /**
      * Variants where the FCGT (entity-render) phase is wired through the build -

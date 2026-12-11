@@ -7,7 +7,7 @@ archives_base_name = "armor-hider"
 loader_version = "0.19.5"
 # eunomia-core compile-time API version. Version-agnostic (no MC suffix), so one value covers every
 # variant. Consumed compileOnly; the eunomia mod supplies the runtime. Matches eunomia's release tag.
-eunomia.version = "0.3.18"
+eunomia.version = "0.3.19"
 # CurseForge project id for the eunomia mod jar (Modrinth: BvzQw4wL, since 2026-09-16).
 #
 # FROZEN FALLBACK - do NOT re-pin these on a version bump. The eunomia runtime jar dropped into run/mods
@@ -494,4 +494,17 @@ etf.version = "wBQtstvY" # ETF 7.2.2-neoforge-26.3 (required by EMF 3.3)
 immersivearmors.version = "hga2z8pc" # 1.8.1+26.2 neoforge (no 26.3 build)
 eunomia.cf.file = "8938352" # [Neoforge] 26.3 - 0.3.12
 gender.version = "AZAAaGam" # 5.0.0+mc26.3-neoforge (release)
+
+["neoforge-26.4"]
+"neoforge.version" = "26.4.0.16-beta"
+"neoforge.minecraft_version_range" = "[26.4]"
+# 26.4 release pins (2026-12-11). Mods without a 26.4 neoforge build keep their 26.3 node pin; FetchCompatJars
+# skips a pin that does not target this MC version, so those compat paths are not exercised on 26.4 yet.
+geckolib.version = "qi5CoJdt" # 5.6-alpha-1 (26.4 neoforge; only 26.4 build so far)
+elytratrims.version = "KGFvKQY2" # 4.9.6 (26.4)
+iris.version = "3uIIps8q" # 26.2 jar (no 26.3/26.4 neoforge build)
+emf.version = "ePPXd1Hz" # EMF 3.3.16-neoforge-26.4
+etf.version = "BFTDffFt" # ETF 7.2.9-neoforge-26.4 (required by EMF 3.3)
+immersivearmors.version = "hga2z8pc" # 1.8.1+26.2 neoforge (no 26.3/26.4 build)
+gender.version = "AZAAaGam" # 5.0.0+mc26.3-neoforge (release; no 26.4 build)
 
