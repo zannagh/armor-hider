@@ -38,7 +38,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-//? if >= 26.4-0.snapshot.1
+//? if >= 26.4
 //import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 //? if >= 1.21.9 {
@@ -158,16 +158,16 @@ public class EquipmentRenderMixin {
     // 26.4 made both renderLayers overloads return the next free submit order (int) instead of void.
     // Mixin's default require is 0 here, so a stale descriptor fails silently and every armor fade
     // injection below goes inert - keep these in step with the target's return type.
-    //? if >= 26.4-0.snapshot.1
+    //? if >= 26.4
     //@Unique private static final String RENDER_LAYERS_ENTRY = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;II)I";
-    //? if >= 1.21.9 && < 26.4-0.snapshot.1
+    //? if >= 1.21.9 && < 26.4
     @Unique private static final String RENDER_LAYERS_ENTRY = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;II)V";
     //? if < 1.21.9
     //@Unique private static final String RENDER_LAYERS_ENTRY = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V";
 
-    //? if >= 26.4-0.snapshot.1
+    //? if >= 26.4
     //@Unique private static final String RENDER_LAYERS_DETAIL = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I";
-    //? if >= 1.21.9 && < 26.4-0.snapshot.1
+    //? if >= 1.21.9 && < 26.4
     @Unique private static final String RENDER_LAYERS_DETAIL = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V";
     //? if < 1.21.9
     //@Unique private static final String RENDER_LAYERS_DETAIL = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/resources/Identifier;)V";
@@ -184,7 +184,7 @@ public class EquipmentRenderMixin {
     // scope entry from here. Older versions don't have that parameter - HumanoidArmorLayerMixin
     // handles scope entry there instead, so the entry/reset hooks are gated to 1.21.9+.
     @Inject(method = RENDER_LAYERS_ENTRY, at = @At("HEAD"), cancellable = true)
-    //? if >= 26.4-0.snapshot.1 {
+    //? if >= 26.4 {
     /*private <S> void interceptRender(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> resourceKey, Model<? super S> model, S object, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, int j, CallbackInfoReturnable<Integer> ci) {
     *///?} else {
     private <S> void interceptRender(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> resourceKey, Model<? super S> model, S object, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, int j, CallbackInfo ci) {
@@ -193,7 +193,7 @@ public class EquipmentRenderMixin {
         var renderer = AhRenderInterceptionRegistryApi.getRenderer(targetScope);
         var result = renderer.intercept(object, targetScope == RenderScope.ELYTRA ? EquipmentSlot.CHEST : null, itemStack, ci);
         // The entry overload always starts the detail pass at submit order 1 (26.4 bytecode).
-        //? if >= 26.4-0.snapshot.1
+        //? if >= 26.4
         //armorHider$keepSubmitOrder(ci, 1);
         if (result.shouldCancel() || !result.shouldIntercept()) {
             return;
@@ -216,7 +216,7 @@ public class EquipmentRenderMixin {
     }
 
     @Inject(method = RENDER_LAYERS_ENTRY, at = @At("RETURN"))
-    //? if >= 26.4-0.snapshot.1 {
+    //? if >= 26.4 {
     /*private static <S> void resetContext(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> resourceKey, Model<? super S> model, S object, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, int j, CallbackInfoReturnable<Integer> ci) {
     *///?} else {
     private static <S> void resetContext(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> resourceKey, Model<? super S> model, S object, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, int j, CallbackInfo ci) {
@@ -239,7 +239,7 @@ public class EquipmentRenderMixin {
     private static final ThreadLocal<Boolean> armorHider$enteredForeignElytraScope = new ThreadLocal<>();
 
     @Inject(method = RENDER_LAYERS_DETAIL, at = @At("HEAD"), cancellable = true)
-    //? if >= 26.4-0.snapshot.1 {
+    //? if >= 26.4 {
     /*private <S> void armorHider$interceptForeignElytra(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> resourceKey, Model<? super S> model, S object, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, Identifier identifier, int j, int k, CallbackInfoReturnable<Integer> ci) {
     *///?} else {
     private <S> void armorHider$interceptForeignElytra(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> resourceKey, Model<? super S> model, S object, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, Identifier identifier, int j, int k, CallbackInfo ci) {
@@ -266,7 +266,7 @@ public class EquipmentRenderMixin {
         var result = AhRenderInterceptionRegistryApi.getRenderer(RenderScope.ELYTRA)
                 .intercept(object, EquipmentSlot.CHEST, itemStack, ci);
         // A cancelled detail pass submitted nothing: hand the caller its order back unchanged.
-        //? if >= 26.4-0.snapshot.1
+        //? if >= 26.4
         //armorHider$keepSubmitOrder(ci, k);
         if (result.shouldIntercept() && !result.shouldCancel()) {
             armorHider$enteredForeignElytraScope.set(Boolean.TRUE);
@@ -274,7 +274,7 @@ public class EquipmentRenderMixin {
     }
 
     @Inject(method = RENDER_LAYERS_DETAIL, at = @At("RETURN"))
-    //? if >= 26.4-0.snapshot.1 {
+    //? if >= 26.4 {
     /*private void armorHider$exitForeignElytra(CallbackInfoReturnable<Integer> ci) {
     *///?} else {
     private void armorHider$exitForeignElytra(CallbackInfo ci) {
@@ -288,7 +288,7 @@ public class EquipmentRenderMixin {
 
     // 26.4: renderLayers returns the next free submit order. A cancelled CallbackInfoReturnable would
     // otherwise return 0 and let the caller's following submits reuse order 0.
-    //? if >= 26.4-0.snapshot.1 {
+    //? if >= 26.4 {
     /*@Unique
     private static void armorHider$keepSubmitOrder(CallbackInfoReturnable<Integer> cir, int order) {
         if (cir.isCancelled()) {

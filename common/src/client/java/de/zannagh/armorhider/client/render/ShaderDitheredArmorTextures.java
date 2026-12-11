@@ -11,7 +11,7 @@ import java.util.Map;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 //?}
-//? if >= 26.2-1.pre && < 26.4-0.snapshot.1 {
+//? if >= 26.2-1.pre && < 26.4 {
 import net.minecraft.client.renderer.texture.DynamicTexture;
 //?}
 //? if >= 26.2-1.pre {
@@ -126,7 +126,7 @@ public final class ShaderDitheredArmorTextures {
         // the very memory pressure this class guards against) frees them in finally instead of leaking.
         NativeImage source = null;
         NativeImage image = null;
-        //? if < 26.4-0.snapshot.1
+        //? if < 26.4
         DynamicTexture texture = null;
         try {
             source = readBaseTexture(base);
@@ -139,7 +139,7 @@ public final class ShaderDitheredArmorTextures {
             source = null;
             long bytes = (long) image.getWidth() * image.getHeight() * 4L;
             // 26.4 removed DynamicTexture: upload + register through ImageTextures, which closes the image.
-            //? if >= 26.4-0.snapshot.1 {
+            //? if >= 26.4 {
             /*synchronized (CACHE_LOCK) {
                 if (CACHE.containsKey(derived)) {
                     // Lost a race: another thread already registered this id; finally frees our image.
@@ -186,7 +186,7 @@ public final class ShaderDitheredArmorTextures {
             if (image != null) {
                 image.close();
             }
-            //? if < 26.4-0.snapshot.1 {
+            //? if < 26.4 {
             if (texture != null) {
                 texture.close();
             }
@@ -208,13 +208,13 @@ public final class ShaderDitheredArmorTextures {
         if (cacheBytes <= MAX_CACHE_BYTES) {
             return;
         }
-        //? if < 26.4-0.snapshot.1
+        //? if < 26.4
         var textureManager = Minecraft.getInstance().getTextureManager();
         var iterator = CACHE.entrySet().iterator();
         int evicted = 0;
         while (cacheBytes > MAX_CACHE_BYTES && iterator.hasNext()) {
             Map.Entry<Identifier, Long> eldest = iterator.next();
-            //? if >= 26.4-0.snapshot.1 {
+            //? if >= 26.4 {
             /*ImageTextures.release(eldest.getKey());
             *///?} else {
             textureManager.release(eldest.getKey());
@@ -236,10 +236,10 @@ public final class ShaderDitheredArmorTextures {
         }
         synchronized (CACHE_LOCK) {
             if (lastResourceManager != null && !CACHE.isEmpty()) {
-                //? if < 26.4-0.snapshot.1
+                //? if < 26.4
                 var textureManager = Minecraft.getInstance().getTextureManager();
                 for (Identifier id : CACHE.keySet()) {
-                    //? if >= 26.4-0.snapshot.1 {
+                    //? if >= 26.4 {
                     /*ImageTextures.release(id);
                     *///?} else {
                     textureManager.release(id);

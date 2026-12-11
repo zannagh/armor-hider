@@ -1,6 +1,6 @@
 package de.zannagh.armorhider.client.render.rendertype;
 
-//? if >= 26.4-0.snapshot.1 {
+//? if >= 26.4 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.oit.OitStage;
