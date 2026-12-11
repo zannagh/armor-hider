@@ -1,3 +1,8 @@
+import net.fabricmc.loom.LoomGradleExtension
+import net.fabricmc.loom.configuration.providers.minecraft.library.LibraryProcessor
+import net.fabricmc.loom.configuration.providers.minecraft.library.LibraryProcessorManager
+import net.fabricmc.loom.configuration.providers.minecraft.library.processors.LWJGL3UpgradeLibraryProcessor
+
 val isDeobf = extra.has("loom.deobf") && extra.get("loom.deobf") as Boolean
 val sc = project.stonecutterBuild
 val branch = sc.branch.id
@@ -17,6 +22,29 @@ if (isDeobf) {
 plugins.apply("fabric-loom")
 
 val loom = the<net.fabricmc.loom.api.LoomGradleExtensionAPI>()
+
+// Loom 1.17 vs 26.4's LWJGL: from 26.4-pre-3 Mojang ships LWJGL as "3.4.x-mojang", and Loom 1.17's
+// LibraryContext.supportsJava19OrLater feeds that straight to Integer.parseInt, so configuring any
+// 26.4 project fails with NumberFormatException "3-mojang". LWJGL3UpgradeLibraryProcessor is the
+// only caller, and on 26.4 it has nothing to upgrade (LWJGL 3.4 runs on Java 25 and ARM64 macOS), so
+// it is swapped for a no-op there. Fixed upstream in Loom 1.19.7 (FabricMC/fabric-loom#1683), which
+// needs Gradle 9.8 - drop this block with that bump.
+if (sc.current.parsed >= "26.4") {
+    (loom as LoomGradleExtension).libraryProcessors.set(
+        LibraryProcessorManager.DEFAULT_LIBRARY_PROCESSORS.map { factory ->
+            LibraryProcessorManager.LibraryProcessorFactory { platform, context ->
+                val processor = factory.apply(platform, context)
+                if (processor is LWJGL3UpgradeLibraryProcessor) {
+                    object : LibraryProcessor(platform, context) {
+                        override fun getApplicationResult() = LibraryProcessor.ApplicationResult.DONT_APPLY
+                    }
+                } else {
+                    processor
+                }
+            }
+        }
+    )
+}
 
 dependencies {
     "minecraft"("com.mojang:minecraft:$mcVersion")

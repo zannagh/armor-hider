@@ -1,6 +1,6 @@
 package de.zannagh.armorhider.client.render;
 
-//? if >= 26.4-0.snapshot.1 {
+//? if >= 26.4 {
 /*import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.ExternalTextureProvider;

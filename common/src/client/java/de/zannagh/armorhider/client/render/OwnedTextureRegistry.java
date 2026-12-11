@@ -1,6 +1,6 @@
 package de.zannagh.armorhider.client.render;
 
-//? if >= 26.4-0.snapshot.1 {
+//? if >= 26.4 {
 /*import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;

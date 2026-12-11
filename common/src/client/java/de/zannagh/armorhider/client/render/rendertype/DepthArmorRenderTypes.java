@@ -1,6 +1,6 @@
 package de.zannagh.armorhider.client.render.rendertype;
 
-//? if >= 26.3-0.snapshot.2 && < 26.4-0.snapshot.1 {
+//? if >= 26.3-0.snapshot.2 && < 26.4 {
 /*import net.minecraft.client.renderer.RenderPipelines;
 *///?}
 //? if >= 26.3-0.snapshot.2 {
@@ -47,7 +47,7 @@ final class DepthArmorRenderTypes {
                         .createRenderSetup());
     }
 *///?}
-//? if >= 26.4-0.snapshot.1 {
+//? if >= 26.4 {
 
     /*// 26.4: one OitStage -> pipeline provider replaces the static pipeline + setOitPipelines pair.
     private static RenderSetup.RenderSetupBuilder entityTranslucentBuilder() {

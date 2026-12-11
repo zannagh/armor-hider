@@ -1,6 +1,6 @@
 package de.zannagh.armorhider.client.render;
 
-//? if >= 26.4-0.snapshot.1 {
+//? if >= 26.4 {
 /*import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
