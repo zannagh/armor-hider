@@ -5,15 +5,22 @@
 mode: ContinuousDeployment
 tag-prefix: '[vV]?(1\.\d+\.\d+-)?'
 version-in-branch-pattern: (\A(?!x)x)
+# Conventional-commit types drive the bump, `+semver:` still forces one. PRs are squash-merged, so the
+# PR title becomes the first line of the commit on main: `feat:`/`feat(scope):` -> minor,
+# `fix:`/`perf:` -> patch, `<type>!:` or a `BREAKING CHANGE:` footer -> major. The type is anchored to
+# the subject line (\A), so the `* feat: ...` bullets GitHub lists in a squash body do not count. The
+# highest bump among the commits since the last tag wins; `+semver:` can raise it, not lower it.
 no-bump-message: '(\+semver:\s?(none|skip))'
-major-version-bump-message: '\+semver:\s?(breaking|major)'
-minor-version-bump-message: '\+semver:\s?(feature|minor)'
-patch-version-bump-message: '\+semver:\s?(fix|patch)'
+major-version-bump-message: '\+semver:\s?(breaking|major)|\A\w+(\([^)\r\n]*\))?!:|(?m:^BREAKING[ -]CHANGE:)'
+minor-version-bump-message: '\+semver:\s?(feature|minor)|\Afeat(\([^)\r\n]*\))?:'
+patch-version-bump-message: '\+semver:\s?(fix|patch)|\A(fix|perf)(\([^)\r\n]*\))?:'
 
-# Commits that don't trigger version changes (used by workflow, not GitVersion directly)
-# ci:, docs:, build: prefixes are handled in the workflow
+# Whether a commit produces a release at all is decided in the publish workflow (versionizer's
+# check-release): ci:, docs:, build:, chore:, test: commits are skipped there. Without a `!` those types
+# match none of the bump patterns above, so they ship with the next feat/fix release at its bump.
 
-commit-message-incrementing: MergeMessageOnly
+# Enabled, not MergeMessageOnly: a squash merge is a single-parent commit, which MergeMessageOnly ignores.
+commit-message-incrementing: Enabled
 
 strategies:
   - Fallback
