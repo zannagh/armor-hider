@@ -108,7 +108,9 @@ local builds too.
 [GitVersion](https://gitversion.net/) handles semantic versioning automatically (see `GitVersion.yml`).
 
 - Prereleases use the format `x.x.x-pre.N`
-- Version bumps are controlled via commit messages: `+semver: major`, `+semver: minor`, `+semver: patch`
+- Version bumps follow the conventional-commit type of the squash-merged PR title: `feat:` bumps the
+  minor, `fix:`/`perf:` the patch, `feat!:` (any type with `!`) or a `BREAKING CHANGE:` footer the major.
+  `+semver: major|minor|patch` in the commit message still raises the bump.
 - Commits prefixed with `ci:`, `docs:`, `build:`, or `chore:` do not trigger releases
 
 ## Community
